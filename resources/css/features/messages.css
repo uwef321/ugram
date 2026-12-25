@@ -1,0 +1,22 @@
+.messages-scope {
+    scrollbar-color: var(--color-line) transparent;
+}
+
+body:has(.messages-scope) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
+
+body:has(.messages-scope) > main {
+    flex: 1;
+    min-height: 0;
+}
+
+body:has(.messages-scope) > footer {
+    display: none;
+}
+
+[data-message]:has(+ [data-joined]) .message-time {
+    display: none;
+}

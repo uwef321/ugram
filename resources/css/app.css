@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import './motion.css';
+@import './features/feed.css';
+@import './features/explore.css';
+@import './features/messages.css';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif;
+    --radius-control: 0px;
+    --color-ground: #ffffff;
+    --color-surface: #ffffff;
+    --color-raised: #f1f1f1;
+    --color-line: #d4d4d4;
+    --color-ink: #0a0a0a;
+    --color-muted: #666666;
+    --color-accent: #0a0a0a;
+    --color-accent-strong: #3a3a3a;
+    --color-on-accent: #ffffff;
+    --color-sheet: #0a0a0a;
+    --color-mark: #d6231a;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+}
+
+.toast {
+    animation: toast 4s ease forwards;
+}
+
+@keyframes toast {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    8%,
+    85% {
+        opacity: 1;
+        transform: none;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms;
+        scroll-behavior: auto;
+        transition-duration: 0.01ms;
+    }
+
+    .toast {
+        animation-duration: 4s;
+    }
+}
